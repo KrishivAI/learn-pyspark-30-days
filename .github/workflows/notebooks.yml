@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0
+# Runs every lesson notebook against the latest krishiv on PyPI, so no lesson goes stale.
+name: notebooks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1" # Mondays 05:17 UTC, catches a new krishiv release
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notebooks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  run:
+    name: run notebooks (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+      - name: Install the latest krishiv and Jupyter
+        run: |
+          uv venv --python "${{ matrix.python }}" .venv
+          uv pip install --python .venv --upgrade -r requirements.txt
+          .venv/bin/python -c "import krishiv; print('krishiv', krishiv.__version__)"
+      - name: Execute every lesson notebook
+        run: |
+          shopt -s nullglob
+          notebooks=(day-*/*.ipynb)
+          if [ ${#notebooks[@]} -eq 0 ]; then echo "no notebooks found"; exit 1; fi
+          for nb in "${notebooks[@]}"; do
+            echo "::group::$nb"
+            .venv/bin/jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=300 \
+              --output-dir "$RUNNER_TEMP/executed" "$nb"
+            echo "::endgroup::"
+          done

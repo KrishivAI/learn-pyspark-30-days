@@ -1,0 +1,71 @@
+# Learn PySpark in 30 days, with Krishiv
+
+Learn real PySpark with no Java and no cluster. One `pip install`, and every lesson runs in a notebook on your laptop.
+
+The lessons use [Krishiv](https://github.com/KrishivAI/krishiv-engine), an open-source engine written in Rust that runs
+inside your Python process. The code is standard PySpark, so what you learn carries over to Apache Spark and
+Databricks. Where Krishiv differs from Spark for a lesson, the lesson says so.
+
+[![notebooks](https://github.com/KrishivAI/learn-pyspark-30-days/actions/workflows/notebooks.yml/badge.svg)](https://github.com/KrishivAI/learn-pyspark-30-days/actions/workflows/notebooks.yml)
+
+## How to run
+
+You need Python 3.11 or newer.
+
+```bash
+git clone https://github.com/KrishivAI/learn-pyspark-30-days.git
+cd learn-pyspark-30-days
+python -m venv .venv && source .venv/bin/activate   # on Windows: .venv\Scripts\activate
+pip install "krishiv[pyarrow]" jupyter
+jupyter notebook day-01/day-01-first-dataframe.ipynb
+```
+
+Every notebook is run in CI against the latest Krishiv release on PyPI, on every change and once a week, so the outputs
+you see are the outputs you get. The datasets in `data/` are small and invented for these lessons.
+
+## Lessons
+
+A new lesson appears as it is published. A lesson without a link is not out yet.
+
+| Day | Lesson |
+|---:|---|
+| 1 | [Install and your first DataFrame](day-01/day-01-first-dataframe.ipynb) |
+| 2 | `select` and `filter` |
+| 3 | Columns and expressions |
+| 4 | Reading CSV, JSON and Parquet |
+| 5 | Schemas and types |
+| 6 | Joins |
+| 7 | `groupBy` and `agg` |
+| 8 | Window functions |
+| 9 | Nulls |
+| 10 | Dates and times |
+| 11 | Strings and regular expressions |
+| 12 | Arrays, maps and `explode` |
+| 13 | Spark SQL and temporary views |
+| 14 | CTEs and subqueries |
+| 15 | Writing Parquet and partitioning |
+| 16 | Delta Lake tables |
+| 17 | Apache Iceberg tables |
+| 18 | `MERGE` and upserts |
+| 19 | UDFs |
+| 20 | pandas UDFs and Apache Arrow |
+| 21 | `explain()` and query plans |
+| 22 | Caching and performance basics |
+| 23 | Working with pandas |
+| 24 | Testing PySpark code |
+| 25 | Project: sales analysis |
+| 26 | Project: log processing |
+| 27 | Project: a small ETL pipeline |
+| 28 | Project: a Spark Connect client against `krishiv server` |
+| 29 | Project: moving the same code to a cluster |
+| 30 | Wrap-up and next steps |
+
+## License
+
+[Apache License 2.0](LICENSE). The notebooks, the text and the datasets in this repository are covered by it.
+
+---
+
+PySpark, Apache Spark, Apache Arrow, Apache Iceberg, Delta Lake and Databricks are trademarks of their respective owners.
+This series is independent: it is not an official Apache resource and is not endorsed by the Apache Software Foundation,
+the Linux Foundation or Databricks.
