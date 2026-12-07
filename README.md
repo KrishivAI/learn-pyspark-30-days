@@ -20,8 +20,8 @@ pip install "krishiv[pyarrow]" jupyter
 jupyter notebook day-01/day-01-first-dataframe.ipynb
 ```
 
-Every notebook is run in CI against the latest Krishiv release on PyPI, on every change and once a week, so the outputs
-you see are the outputs you get. The datasets in `data/` are small and invented for these lessons.
+Every notebook is run in CI against the latest Krishiv release on PyPI, on every change and once a week, so every
+lesson still runs on the current release. The datasets in `data/` are small and invented for these lessons.
 
 ## Lessons
 
