@@ -1,0 +1,2 @@
+krishiv[pyarrow]>=0.3.0
+jupyter
