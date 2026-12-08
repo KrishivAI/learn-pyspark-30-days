@@ -20,8 +20,22 @@ pip install "krishiv[pyarrow]" jupyter
 jupyter notebook day-01/day-01-first-dataframe.ipynb
 ```
 
-Every notebook is run in CI against the latest Krishiv release on PyPI, on every change and once a week, so every
-lesson still runs on the current release. The datasets in `data/` are small and invented for these lessons.
+Every notebook is run in CI against the latest Krishiv release on PyPI, on every change and once a day, and every
+output is compared with the one stored in the notebook. Each notebook says which release it was last tested on. The datasets in `data/` are small and invented for these lessons.
+
+## For maintainers
+
+```bash
+pip install -r requirements.txt
+python tools/lessons.py check                       # run every lesson, compare each output with the stored one
+python tools/lessons.py refresh day-02/*.ipynb      # rerun a lesson in place and stamp its "Tested on" line
+```
+
+A lesson's outputs are the real outputs of a run: never edit them by hand, run `refresh`. When a new Krishiv release
+changes what a lesson shows, the daily CI run fails and opens an issue with the difference; fix the lesson text if
+needed, `refresh` the notebook and open a PR. In a notebook, the markdown cell tagged `tested-on` holds the
+"Tested on" line, a cell tagged `varies` (the version print) is run but not compared, and a cell that fails on purpose
+is tagged `raises-exception`.
 
 ## Lessons
 
@@ -30,7 +44,7 @@ A new lesson appears as it is published. A lesson without a link is not out yet.
 | Day | Lesson |
 |---:|---|
 | 1 | [Install and your first DataFrame](day-01/day-01-first-dataframe.ipynb) |
-| 2 | `select` and `filter` |
+| 2 | [`select`, `filter` and `where`](day-02/day-02-select-filter-where.ipynb) |
 | 3 | Columns and expressions |
 | 4 | Reading CSV, JSON and Parquet |
 | 5 | Schemas and types |
