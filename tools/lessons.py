@@ -60,10 +60,21 @@ def tags(cell: nbformat.NotebookNode) -> list[str]:
     return list(cell.get("metadata", {}).get("tags", []))
 
 
+def merged(outputs: list) -> list:
+    """The outputs with consecutive chunks of one stream joined: the kernel may split a print anywhere, run to run."""
+    out: list = []
+    for o in outputs:
+        if o["output_type"] == "stream" and out and out[-1]["output_type"] == "stream" and out[-1]["name"] == o["name"]:
+            out[-1] = nbformat.v4.new_output("stream", name=o["name"], text=out[-1]["text"] + o["text"])
+        else:
+            out.append(o)
+    return out
+
+
 def shown(cell: nbformat.NotebookNode) -> str:
     """What a reader sees under a code cell, as plain text."""
     parts = []
-    for out in cell.get("outputs", []):
+    for out in merged(cell.get("outputs", [])):
         kind = out["output_type"]
         if kind == "stream":
             parts.append(f"[{out['name']}]\n{out['text']}")
@@ -78,6 +89,8 @@ def tidy(nb: nbformat.NotebookNode) -> None:
     """Drop per-run timing metadata and keep an error to its last line, as a reader needs it."""
     for cell in nb.cells:
         cell.get("metadata", {}).pop("execution", None)
+        if "outputs" in cell:
+            cell["outputs"] = merged(cell["outputs"])
         for out in cell.get("outputs", []):
             if out["output_type"] == "error":
                 out["traceback"] = [f"\x1b[31m{out['ename']}\x1b[39m: {out['evalue']}"]

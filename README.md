@@ -45,10 +45,10 @@ A new lesson appears as it is published. A lesson without a link is not out yet.
 |---:|---|
 | 1 | [Install and your first DataFrame](day-01/day-01-first-dataframe.ipynb) |
 | 2 | [`select`, `filter` and `where`](day-02/day-02-select-filter-where.ipynb) |
-| 3 | Columns and expressions |
-| 4 | Reading CSV, JSON and Parquet |
-| 5 | Schemas and types |
-| 6 | Joins |
+| 3 | [Columns and expressions](day-03/day-03-columns-and-expressions.ipynb) |
+| 4 | [Reading CSV, JSON and Parquet](day-04/day-04-reading-csv-json-parquet.ipynb) |
+| 5 | [Schemas and types](day-05/day-05-schemas-and-types.ipynb) |
+| 6 | [Joins](day-06/day-06-joins.ipynb) |
 | 7 | `groupBy` and `agg` |
 | 8 | Window functions |
 | 9 | Nulls |
@@ -80,6 +80,6 @@ A new lesson appears as it is published. A lesson without a link is not out yet.
 
 ---
 
-PySpark, Apache Spark, Apache Arrow, Apache Iceberg, Delta Lake and Databricks are trademarks of their respective owners.
+PySpark, Apache Spark, Apache Arrow, Apache Parquet, Apache Iceberg, Delta Lake and Databricks are trademarks of their respective owners.
 This series is independent: it is not an official Apache resource and is not endorsed by the Apache Software Foundation,
 the Linux Foundation or Databricks.
