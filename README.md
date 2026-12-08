@@ -46,7 +46,7 @@ A new lesson appears as it is published. A lesson without a link is not out yet.
 | 1 | [Install and your first DataFrame](day-01/day-01-first-dataframe.ipynb) |
 | 2 | [`select`, `filter` and `where`](day-02/day-02-select-filter-where.ipynb) |
 | 3 | [Columns and expressions](day-03/day-03-columns-and-expressions.ipynb) |
-| 4 | [Reading CSV, JSON and Parquet](day-04/day-04-reading-csv-json-parquet.ipynb) |
+| 4 | [Reading CSV, JSON and Apache Parquet](day-04/day-04-reading-csv-json-parquet.ipynb) |
 | 5 | [Schemas and types](day-05/day-05-schemas-and-types.ipynb) |
 | 6 | [Joins](day-06/day-06-joins.ipynb) |
 | 7 | `groupBy` and `agg` |
