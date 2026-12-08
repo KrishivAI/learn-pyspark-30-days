@@ -21,7 +21,8 @@ jupyter notebook day-01/day-01-first-dataframe.ipynb
 ```
 
 Every notebook is run in CI against the latest Krishiv release on PyPI, on every change and once a day, and every
-output is compared with the one stored in the notebook. Each notebook says which release it was last tested on. The datasets in `data/` are small and invented for these lessons.
+output is compared with the one stored in the notebook. Each notebook says which release its outputs were last refreshed on; a newer release that shows the same output
+leaves that line as it is. The datasets in `data/` are small and invented for these lessons.
 
 ## For maintainers
 
@@ -34,8 +35,10 @@ python tools/lessons.py refresh day-02/*.ipynb      # rerun a lesson in place an
 A lesson's outputs are the real outputs of a run: never edit them by hand, run `refresh`. When a new Krishiv release
 changes what a lesson shows, the daily CI run fails and opens an issue with the difference; fix the lesson text if
 needed, `refresh` the notebook and open a PR. In a notebook, the markdown cell tagged `tested-on` holds the
-"Tested on" line, a cell tagged `varies` (the version print) is run but not compared, and a cell that fails on purpose
-is tagged `raises-exception`.
+"Tested on" line, a cell tagged `varies` (only the version print) is run but not compared, and a cell that fails on
+purpose is tagged `raises-exception` (its error is compared, so a release where it stops failing is flagged).
+Temporary folders and generated file ids are masked as `<tmp>` and `<uuid>` before comparing, so cells that print
+them need no tag. CI also runs `ruff check` on the notebooks and `tools/`.
 
 ## Lessons
 

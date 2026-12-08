@@ -13,7 +13,6 @@ on:
 
 permissions:
   contents: read
-  issues: write # only the issue step uses it, on a scheduled or main run
 
 concurrency:
   group: notebooks-${{ github.ref }}
@@ -39,17 +38,42 @@ jobs:
           uv pip install --python .venv --upgrade -r requirements.txt
           .venv/bin/python -c "import krishiv; print('krishiv', krishiv.__version__)"
       - name: Run every lesson and compare its outputs
+        id: check
         run: .venv/bin/python tools/lessons.py check
-      - name: Open an issue when a release changed a lesson
-        if: failure() && github.event_name != 'pull_request' && matrix.python == '3.13'
+      - name: Hand a changed lesson to the issue job
+        id: report
+        if: failure() && steps.check.outcome == 'failure' && github.event_name != 'pull_request' && matrix.python == '3.13'
+        run: |
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "version=$(.venv/bin/python -c 'import krishiv; print(krishiv.__version__)')" >> "$GITHUB_OUTPUT"
+      - name: Lint the lessons and the checker
+        if: (success() || failure()) && matrix.python == '3.13'
+        run: uvx ruff@0.17.3 check .
+    outputs:
+      changed: ${{ steps.report.outputs.changed }}
+      version: ${{ steps.report.outputs.version }}
+
+  issue:
+    # Only this job can write issues, and it never runs for a pull request. It runs only when the check step itself
+    # found a difference: a failed install or checkout does not open an issue.
+    name: open an issue when a release changed a lesson
+    needs: run
+    if: always() && needs.run.outputs.changed == 'true' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open the issue unless one is open
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.run.outputs.version }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          version=$(.venv/bin/python -c "import krishiv; print(krishiv.__version__)")
-          title="Lesson outputs differ on krishiv $version"
+          title="Lesson outputs differ on krishiv $VERSION"
           if [ -z "$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[].number')" ]; then
-            gh issue create --title "$title" --body "The notebook check failed on krishiv $version: $RUN_URL
+            gh issue create --title "$title" --body "The notebook check failed on krishiv $VERSION: $RUN_URL
           Read the differences in the run summary, update the lesson text if needed, then run
           \`python tools/lessons.py refresh <notebook>\` and open a PR."
           fi

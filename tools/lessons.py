@@ -6,8 +6,10 @@
 
 `check` is what CI runs against the latest krishiv on PyPI. Every code cell must run, and every output it prints
 must equal the output stored in the notebook, so a krishiv release that changes what a lesson shows is flagged
-before a reader sees it. Cells tagged `varies` (the version print) are run but not compared. A cell that fails on
-purpose carries the `raises-exception` tag; for it the error type and message are compared.
+before a reader sees it. Temporary folders (`<tmp>`) and generated file ids (`<uuid>`) are masked on both sides
+before the comparison, so a cell that prints them is still compared. Cells tagged `varies` (only the version print)
+are run but not compared. A cell that fails on purpose carries the `raises-exception` tag; for it the error type
+and message are compared, so a release where it stops failing is flagged too.
 
 When `check` flags a lesson, read the difference, fix the lesson text if the new output needs it, then `refresh`
 that notebook and commit both.
@@ -34,12 +36,26 @@ ANSI = re.compile(r"\x1b\[[0-9;]*m")
 TESTED_ON_TAG = "tested-on"
 VARIES_TAG = "varies"
 TESTED_ON = re.compile(r"Tested on krishiv (\S+?),")
+# What differs run to run in an otherwise stable output: a `tempfile.mkdtemp` folder (any parent, so a run with
+# TMPDIR set compares with one without) and a generated file id such as the UUID in a Parquet part-file name.
+VARIABLE = (
+    (re.compile(r"(?:/[\w.-]+)*/tmp[a-z0-9_]{8}(?![\w])"), "<tmp>"),
+    (re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"), "<uuid>"),
+)
 
 
 def krishiv_version() -> str:
     import krishiv
 
     return krishiv.__version__
+
+
+def rel(path: Path) -> str:
+    """The path as shown in reports: relative to the repository when it is inside it."""
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
 
 
 def lesson_paths(args: list[str]) -> list[Path]:
@@ -82,7 +98,10 @@ def shown(cell: nbformat.NotebookNode) -> str:
             parts.append(out.get("data", {}).get("text/plain", ""))
         elif kind == "error":
             parts.append(f"[error] {out['ename']}: {out['evalue']}")
-    return ANSI.sub("", "\n".join(parts)).rstrip()
+    text = ANSI.sub("", "\n".join(parts)).rstrip()
+    for pattern, mask in VARIABLE:
+        text = pattern.sub(mask, text)
+    return text
 
 
 def tidy(nb: nbformat.NotebookNode) -> None:
@@ -110,18 +129,18 @@ def refresh(paths: list[Path]) -> int:
         marked = [c for c in nb.cells if TESTED_ON_TAG in tags(c)]
         if len(marked) != 1:
             print(
-                f"{path.relative_to(ROOT)}: needs exactly one markdown cell tagged {TESTED_ON_TAG!r}", file=sys.stderr
+                f"{rel(path)}: needs exactly one markdown cell tagged {TESTED_ON_TAG!r}", file=sys.stderr
             )
             return 1
         marked[0].source = tested_on_line(version)
         nbformat.write(nb, path)
-        print(f"refreshed {path.relative_to(ROOT)} on krishiv {version}")
+        print(f"refreshed {rel(path)} on krishiv {version}")
     return 0
 
 
 def compare(path: Path, version: str) -> tuple[list[str], list[str]]:
     """Return (problems, notes) for one lesson."""
-    name = str(path.relative_to(ROOT))
+    name = rel(path)
     stored = nbformat.read(path, as_version=4)
     problems: list[str] = []
     notes: list[str] = []
@@ -165,7 +184,7 @@ def check(paths: list[Path], summary: str | None) -> int:
     for path in paths:
         p, n = compare(path, version)
         status = "changed" if p else "same"
-        print(f"{path.relative_to(ROOT)}: {status}")
+        print(f"{rel(path)}: {status}")
         problems += p
         notes += n
     for n in notes:
