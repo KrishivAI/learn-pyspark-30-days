@@ -52,10 +52,10 @@ A new lesson appears as it is published. A lesson without a link is not out yet.
 | 4 | [Reading CSV, JSON and Apache Parquet](day-04/day-04-reading-csv-json-parquet.ipynb) |
 | 5 | [Schemas and types](day-05/day-05-schemas-and-types.ipynb) |
 | 6 | [Joins](day-06/day-06-joins.ipynb) |
-| 7 | `groupBy` and `agg` |
-| 8 | Window functions |
-| 9 | Nulls |
-| 10 | Dates and times |
+| 7 | [`groupBy` and `agg`](day-07/day-07-groupby-agg.ipynb) |
+| 8 | [Window functions](day-08/day-08-window-functions.ipynb) |
+| 9 | [Nulls](day-09/day-09-nulls.ipynb) |
+| 10 | [Dates and times](day-10/day-10-dates-and-times.ipynb) |
 | 11 | Strings and regular expressions |
 | 12 | Arrays, maps and `explode` |
 | 13 | Spark SQL and temporary views |
