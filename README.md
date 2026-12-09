@@ -20,8 +20,25 @@ pip install "krishiv[pyarrow]" jupyter
 jupyter notebook day-01/day-01-first-dataframe.ipynb
 ```
 
-Every notebook is run in CI against the latest Krishiv release on PyPI, on every change and once a week, so every
-lesson still runs on the current release. The datasets in `data/` are small and invented for these lessons.
+Every notebook is run in CI against the latest Krishiv release on PyPI, on every change and once a day, and every
+output is compared with the one stored in the notebook. Each notebook says which release its outputs were last refreshed on; a newer release that shows the same output
+leaves that line as it is. The datasets in `data/` are small and invented for these lessons.
+
+## For maintainers
+
+```bash
+pip install -r requirements.txt
+python tools/lessons.py check                       # run every lesson, compare each output with the stored one
+python tools/lessons.py refresh day-02/*.ipynb      # rerun a lesson in place and stamp its "Tested on" line
+```
+
+A lesson's outputs are the real outputs of a run: never edit them by hand, run `refresh`. When a new Krishiv release
+changes what a lesson shows, the daily CI run fails and opens an issue with the difference; fix the lesson text if
+needed, `refresh` the notebook and open a PR. In a notebook, the markdown cell tagged `tested-on` holds the
+"Tested on" line, a cell tagged `varies` (only the version print) is run but not compared, and a cell that fails on
+purpose is tagged `raises-exception` (its error is compared, so a release where it stops failing is flagged).
+Temporary folders and generated file ids are masked as `<tmp>` and `<uuid>` before comparing, so cells that print
+them need no tag. CI also runs `ruff check` on the notebooks and `tools/`.
 
 ## Lessons
 
@@ -30,15 +47,15 @@ A new lesson appears as it is published. A lesson without a link is not out yet.
 | Day | Lesson |
 |---:|---|
 | 1 | [Install and your first DataFrame](day-01/day-01-first-dataframe.ipynb) |
-| 2 | `select` and `filter` |
-| 3 | Columns and expressions |
-| 4 | Reading CSV, JSON and Parquet |
-| 5 | Schemas and types |
-| 6 | Joins |
-| 7 | `groupBy` and `agg` |
-| 8 | Window functions |
-| 9 | Nulls |
-| 10 | Dates and times |
+| 2 | [`select`, `filter` and `where`](day-02/day-02-select-filter-where.ipynb) |
+| 3 | [Columns and expressions](day-03/day-03-columns-and-expressions.ipynb) |
+| 4 | [Reading CSV, JSON and Apache Parquet](day-04/day-04-reading-csv-json-parquet.ipynb) |
+| 5 | [Schemas and types](day-05/day-05-schemas-and-types.ipynb) |
+| 6 | [Joins](day-06/day-06-joins.ipynb) |
+| 7 | [`groupBy` and `agg`](day-07/day-07-groupby-agg.ipynb) |
+| 8 | [Window functions](day-08/day-08-window-functions.ipynb) |
+| 9 | [Nulls](day-09/day-09-nulls.ipynb) |
+| 10 | [Dates and times](day-10/day-10-dates-and-times.ipynb) |
 | 11 | Strings and regular expressions |
 | 12 | Arrays, maps and `explode` |
 | 13 | Spark SQL and temporary views |
@@ -66,6 +83,6 @@ A new lesson appears as it is published. A lesson without a link is not out yet.
 
 ---
 
-PySpark, Apache Spark, Apache Arrow, Apache Iceberg, Delta Lake and Databricks are trademarks of their respective owners.
+PySpark, Apache Spark, Apache Arrow, Apache Parquet, Apache Iceberg, Delta Lake and Databricks are trademarks of their respective owners.
 This series is independent: it is not an official Apache resource and is not endorsed by the Apache Software Foundation,
 the Linux Foundation or Databricks.

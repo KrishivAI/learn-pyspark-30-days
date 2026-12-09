@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+# CI runs `ruff check` on the notebooks and tools/. FURB is left out on purpose: lessons keep the idioms a learner
+# meets first (`with open(...)`) over the shortest form.
+line-length = 120
+
+[lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "BLE", "UP"]
+ignore = ["B905"] # zip(strict=...) is noise in a lesson whose lists are written out by hand
+
+[lint.per-file-ignores]
+# Day 9 shows on purpose that `column == None` finds no rows (null comparisons are unknown), before teaching isNull.
+"day-09/day-09-nulls.ipynb" = ["E711"]

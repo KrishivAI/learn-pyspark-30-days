@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
-# Runs every lesson notebook against the latest krishiv on PyPI, so no lesson goes stale.
+# Runs every lesson notebook against the latest krishiv on PyPI and compares each output with the one stored in
+# the notebook (tools/lessons.py check), so a krishiv release that changes what a lesson shows is flagged.
 name: notebooks
 
 on:
@@ -7,7 +8,7 @@ on:
     branches: [main]
   pull_request:
   schedule:
-    - cron: "17 5 * * 1" # Mondays 05:17 UTC, catches a new krishiv release
+    - cron: "17 5 * * *" # daily 05:17 UTC: a new krishiv release is checked within a day
   workflow_dispatch:
 
 permissions:
@@ -36,14 +37,43 @@ jobs:
           uv venv --python "${{ matrix.python }}" .venv
           uv pip install --python .venv --upgrade -r requirements.txt
           .venv/bin/python -c "import krishiv; print('krishiv', krishiv.__version__)"
-      - name: Execute every lesson notebook
+      - name: Run every lesson and compare its outputs
+        id: check
+        run: .venv/bin/python tools/lessons.py check
+      - name: Hand a changed lesson to the issue job
+        id: report
+        if: failure() && steps.check.outcome == 'failure' && github.event_name != 'pull_request' && matrix.python == '3.13'
         run: |
-          shopt -s nullglob
-          notebooks=(day-*/*.ipynb)
-          if [ ${#notebooks[@]} -eq 0 ]; then echo "no notebooks found"; exit 1; fi
-          for nb in "${notebooks[@]}"; do
-            echo "::group::$nb"
-            .venv/bin/jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=300 \
-              --output-dir "$RUNNER_TEMP/executed" "$nb"
-            echo "::endgroup::"
-          done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "version=$(.venv/bin/python -c 'import krishiv; print(krishiv.__version__)')" >> "$GITHUB_OUTPUT"
+      - name: Lint the lessons and the checker
+        if: (success() || failure()) && matrix.python == '3.13'
+        run: uvx ruff@0.17.3 check .
+    outputs:
+      changed: ${{ steps.report.outputs.changed }}
+      version: ${{ steps.report.outputs.version }}
+
+  issue:
+    # Only this job can write issues, and it never runs for a pull request. It runs only when the check step itself
+    # found a difference: a failed install or checkout does not open an issue.
+    name: open an issue when a release changed a lesson
+    needs: run
+    if: always() && needs.run.outputs.changed == 'true' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open the issue unless one is open
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.run.outputs.version }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Lesson outputs differ on krishiv $VERSION"
+          if [ -z "$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[].number')" ]; then
+            gh issue create --title "$title" --body "The notebook check failed on krishiv $VERSION: $RUN_URL
+          Read the differences in the run summary, update the lesson text if needed, then run
+          \`python tools/lessons.py refresh <notebook>\` and open a PR."
+          fi
