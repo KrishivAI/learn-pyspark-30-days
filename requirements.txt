@@ -1,3 +1,4 @@
 krishiv[pyarrow,pandas]>=0.3.0
 pandas<3
+pyspark-client==4.1.0
 jupyter

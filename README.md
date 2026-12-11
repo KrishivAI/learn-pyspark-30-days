@@ -16,7 +16,7 @@ You need Python 3.11 or newer.
 git clone https://github.com/KrishivAI/learn-pyspark-30-days.git
 cd learn-pyspark-30-days
 python -m venv .venv && source .venv/bin/activate   # on Windows: .venv\Scripts\activate
-pip install "krishiv[pyarrow,pandas]" "pandas<3" jupyter
+pip install "krishiv[pyarrow,pandas]" "pandas<3" "pyspark-client==4.1.0" jupyter
 jupyter notebook day-01/day-01-first-dataframe.ipynb
 ```
 
@@ -73,9 +73,9 @@ A new lesson appears as it is published. A lesson without a link is not out yet.
 | 25 | [Project: sales analysis](day-25/day-25-sales-analysis.ipynb) |
 | 26 | [Project: log processing](day-26/day-26-log-processing.ipynb) |
 | 27 | [Project: a small ETL pipeline](day-27/day-27-small-etl-pipeline.ipynb) |
-| 28 | Project: a Spark Connect client against `krishiv server` |
-| 29 | Project: moving the same code to a cluster |
-| 30 | Wrap-up and next steps |
+| 28 | [Project: a Spark Connect client against `krishiv server`](day-28/day-28-spark-connect-krishiv-server.ipynb) |
+| 29 | [Project: moving the same code to a cluster](day-29/day-29-moving-code-to-a-cluster.ipynb) |
+| 30 | [Wrap-up and next steps](day-30/day-30-wrap-up-next-steps.ipynb) |
 
 ## License
 
