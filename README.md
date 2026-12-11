@@ -56,9 +56,9 @@ A new lesson appears as it is published. A lesson without a link is not out yet.
 | 8 | [Window functions](day-08/day-08-window-functions.ipynb) |
 | 9 | [Nulls](day-09/day-09-nulls.ipynb) |
 | 10 | [Dates and times](day-10/day-10-dates-and-times.ipynb) |
-| 11 | Strings and regular expressions |
-| 12 | Arrays, maps and `explode` |
-| 13 | Spark SQL and temporary views |
+| 11 | [Strings and regular expressions](day-11/day-11-strings-and-regex.ipynb) |
+| 12 | [Arrays, maps and `explode`](day-12/day-12-arrays-maps-explode.ipynb) |
+| 13 | [Spark SQL and temporary views](day-13/day-13-spark-sql-temp-views.ipynb) |
 | 14 | CTEs and subqueries |
 | 15 | Writing Parquet and partitioning |
 | 16 | Delta Lake tables |
