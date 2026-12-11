@@ -59,10 +59,10 @@ A new lesson appears as it is published. A lesson without a link is not out yet.
 | 11 | [Strings and regular expressions](day-11/day-11-strings-and-regex.ipynb) |
 | 12 | [Arrays, maps and `explode`](day-12/day-12-arrays-maps-explode.ipynb) |
 | 13 | [Spark SQL and temporary views](day-13/day-13-spark-sql-temp-views.ipynb) |
-| 14 | CTEs and subqueries |
-| 15 | Writing Parquet and partitioning |
-| 16 | Delta Lake tables |
-| 17 | Apache Iceberg tables |
+| 14 | [CTEs and subqueries](day-14/day-14-ctes-and-subqueries.ipynb) |
+| 15 | [Writing Parquet and partitioning](day-15/day-15-writing-parquet-and-partitioning.ipynb) |
+| 16 | [Delta Lake tables](day-16/day-16-delta-lake-tables.ipynb) |
+| 17 | [Apache Iceberg tables](day-17/day-17-apache-iceberg-tables.ipynb) |
 | 18 | `MERGE` and upserts |
 | 19 | UDFs |
 | 20 | pandas UDFs and Apache Arrow |
