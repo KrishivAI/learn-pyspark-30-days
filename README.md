@@ -68,11 +68,11 @@ A new lesson appears as it is published. A lesson without a link is not out yet.
 | 20 | [pandas UDFs and Apache Arrow](day-20/day-20-pandas-udfs-and-arrow.ipynb) |
 | 21 | [`explain()` and query plans](day-21/day-21-explain-and-query-plans.ipynb) |
 | 22 | [Caching and performance basics](day-22/day-22-caching-and-performance.ipynb) |
-| 23 | Working with pandas |
-| 24 | Testing PySpark code |
-| 25 | Project: sales analysis |
-| 26 | Project: log processing |
-| 27 | Project: a small ETL pipeline |
+| 23 | [Working with pandas](day-23/day-23-working-with-pandas.ipynb) |
+| 24 | [Testing PySpark code](day-24/day-24-testing-pyspark-code.ipynb) |
+| 25 | [Project: sales analysis](day-25/day-25-sales-analysis.ipynb) |
+| 26 | [Project: log processing](day-26/day-26-log-processing.ipynb) |
+| 27 | [Project: a small ETL pipeline](day-27/day-27-small-etl-pipeline.ipynb) |
 | 28 | Project: a Spark Connect client against `krishiv server` |
 | 29 | Project: moving the same code to a cluster |
 | 30 | Wrap-up and next steps |
