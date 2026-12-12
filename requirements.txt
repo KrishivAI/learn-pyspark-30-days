@@ -1,2 +1,3 @@
-krishiv[pyarrow]>=0.3.0
+krishiv[pyarrow,pandas]>=0.3.0
+pandas<3
 jupyter

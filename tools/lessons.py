@@ -7,7 +7,7 @@
 `check` is what CI runs against the latest krishiv on PyPI. Every code cell must run, and every output it prints
 must equal the output stored in the notebook, so a krishiv release that changes what a lesson shows is flagged
 before a reader sees it. Temporary folders (`<tmp>`) and generated file ids (`<uuid>`) are masked on both sides
-before the comparison, so a cell that prints them is still compared. Cells tagged `varies` (only the version print)
+before the comparison, so a cell that prints them is still compared. Cells tagged `varies` (the version print, timings, analyzed plans)
 are run but not compared. A cell that fails on purpose carries the `raises-exception` tag; for it the error type
 and message are compared, so a release where it stops failing is flagged too.
 

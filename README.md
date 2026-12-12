@@ -16,7 +16,7 @@ You need Python 3.11 or newer.
 git clone https://github.com/KrishivAI/learn-pyspark-30-days.git
 cd learn-pyspark-30-days
 python -m venv .venv && source .venv/bin/activate   # on Windows: .venv\Scripts\activate
-pip install "krishiv[pyarrow]" jupyter
+pip install "krishiv[pyarrow,pandas]" "pandas<3" jupyter
 jupyter notebook day-01/day-01-first-dataframe.ipynb
 ```
 
@@ -35,7 +35,7 @@ python tools/lessons.py refresh day-02/*.ipynb      # rerun a lesson in place an
 A lesson's outputs are the real outputs of a run: never edit them by hand, run `refresh`. When a new Krishiv release
 changes what a lesson shows, the daily CI run fails and opens an issue with the difference; fix the lesson text if
 needed, `refresh` the notebook and open a PR. In a notebook, the markdown cell tagged `tested-on` holds the
-"Tested on" line, a cell tagged `varies` (only the version print) is run but not compared, and a cell that fails on
+"Tested on" line, a cell tagged `varies` (the version print, timings and analyzed plans) is run but not compared, and a cell that fails on
 purpose is tagged `raises-exception` (its error is compared, so a release where it stops failing is flagged).
 Temporary folders and generated file ids are masked as `<tmp>` and `<uuid>` before comparing, so cells that print
 them need no tag. CI also runs `ruff check` on the notebooks and `tools/`.
@@ -63,11 +63,11 @@ A new lesson appears as it is published. A lesson without a link is not out yet.
 | 15 | [Writing Parquet and partitioning](day-15/day-15-writing-parquet-and-partitioning.ipynb) |
 | 16 | [Delta Lake tables](day-16/day-16-delta-lake-tables.ipynb) |
 | 17 | [Apache Iceberg tables](day-17/day-17-apache-iceberg-tables.ipynb) |
-| 18 | `MERGE` and upserts |
-| 19 | UDFs |
-| 20 | pandas UDFs and Apache Arrow |
-| 21 | `explain()` and query plans |
-| 22 | Caching and performance basics |
+| 18 | [`MERGE` and upserts](day-18/day-18-merge-and-upserts.ipynb) |
+| 19 | [UDFs](day-19/day-19-udfs.ipynb) |
+| 20 | [pandas UDFs and Apache Arrow](day-20/day-20-pandas-udfs-and-arrow.ipynb) |
+| 21 | [`explain()` and query plans](day-21/day-21-explain-and-query-plans.ipynb) |
+| 22 | [Caching and performance basics](day-22/day-22-caching-and-performance.ipynb) |
 | 23 | Working with pandas |
 | 24 | Testing PySpark code |
 | 25 | Project: sales analysis |
